@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>الاستعلام عن ترتيب الطالب</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>الاستعلام عن ترتيب الطالب</h2>
+    <input type="text" id="seatNumber" placeholder="أدخل رقم الجلوس">
+    <button onclick="getRank()">عرض الترتيب</button>
+
+    <div id="result"></div>
+
+    <script>
+        function getRank() {
+            const seatNumber = document.getElementById("seatNumber").value.trim();
+            const resultDiv = document.getElementById("result");
+
+            if (!seatNumber) {
+                resultDiv.innerHTML = "من فضلك أدخل رقم الجلوس";
+                return;
+            }
+
+            // استبدل الرابط التالي برابط الـ Web App الخاص بك
+            const url = "https://script.google.com/macros/s/AKfycbyqcUH9opPRiaJxn1XROeqb5QQYuEGkQF2TBjyf4BKzzhNRfa2LATToZXm10OhMBVwG/exec" 
+                        + encodeURIComponent(seatNumber);
+
+            resultDiv.innerHTML = "جاري البحث...";
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.rank) {
+                        resultDiv.innerHTML = "ترتيب الطالب: " + data.rank;
+                    } else if (data.error) {
+                        resultDiv.innerHTML = data.error;
+                    } else {
+                        resultDiv.innerHTML = "حدث خطأ غير متوقع";
+                    }
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = "حدث خطأ في الاتصال";
+                    console.error(error);
+                });
+        }
+    </script>
+
+</body>
+</html>
